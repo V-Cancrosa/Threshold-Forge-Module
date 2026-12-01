@@ -76,7 +76,7 @@ export function renderGuideHTML({ changelog, guideHtml, lang, isGM, version, las
         <h1>Threshold</h1>
         <p>${esc(t("THRESHOLD.Guide.Tagline"))} · v${esc(version)}</p>
       </div>
-      <a class="thr-guide-link" href="https://github.com/V-Cancrosa/Threshold-Environment-Interaction-Framework" target="_blank" rel="noopener"><i class="fa-brands fa-github"></i> GitHub</a>
+      <a class="thr-guide-link" href="https://github.com/V-Cancrosa/Threshold-Forge-Module" target="_blank" rel="noopener"><i class="fa-brands fa-github"></i> GitHub</a>
     </header>
     ${latestHtml}
     <section class="thr-guide-manual">

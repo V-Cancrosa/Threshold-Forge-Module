@@ -6,7 +6,7 @@
 
 > Formerly developed under the internal codename **Universal Barrier System (UBS)**.
 
-**Version:** 0.10.2 · **Target:** Foundry Virtual Tabletop V14 · **Status:** early development
+**Version:** 0.11.0 · **Target:** Foundry Virtual Tabletop V13–V14 (checked against the V14 build 370 API) · **Status:** early development
 
 Threshold is a system-agnostic layer over native Foundry walls. A wall gets a **barrier profile**: independent channels for movement, vision, light, sound, cover and ballistics, plus a state, a material and interaction rules. Threshold works out which channels apply in the current state and writes them to the wall's native settings, so Foundry's own movement and vision engine keeps doing the actual work.
 
@@ -15,7 +15,7 @@ Threshold is a system-agnostic layer over native Foundry walls. A wall gets a **
 In Foundry: **Add-on Modules → Install Module**, then paste this manifest URL:
 
 ```
-https://github.com/V-Cancrosa/Threshold-Environment-Interaction-Framework/releases/latest/download/module.json
+https://github.com/V-Cancrosa/Threshold-Forge-Module/releases/latest/download/module.json
 ```
 
 Enable **Threshold — Environment Interaction Framework** in your world's Manage Modules.

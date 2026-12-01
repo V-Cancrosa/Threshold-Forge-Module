@@ -1,5 +1,25 @@
 [
   {
+    "version": "0.11.0",
+    "date": "2026-12-01",
+    "pl": {
+      "gm": [
+        "Zgodność z najnowszym Foundry V14 (sprawdzona z API buildu 370); deklarowana zgodność: V13–V14.",
+        "Repozytorium nazywa się teraz Threshold-Forge-Module; linki w module zostały zaktualizowane.",
+        "Przy pierwszym zgłoszeniu błędu GitHub prosi o wersję Foundry i komunikaty [THR] z konsoli."
+      ],
+      "players": []
+    },
+    "en": {
+      "gm": [
+        "Compatible with the latest Foundry V14 (checked against the build 370 API); declared compatibility: V13–V14.",
+        "The repository is now called Threshold-Forge-Module; links in the module were updated.",
+        "On a first bug report, GitHub asks for the Foundry version and the [THR] console messages."
+      ],
+      "players": []
+    }
+  },
+  {
     "version": "0.10.2",
     "date": "2026-11-12",
     "pl": {
