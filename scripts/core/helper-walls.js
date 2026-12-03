@@ -1,5 +1,6 @@
 import { FLAG_KEY, HELPER_FLAG_KEY, LOG_PREFIX, MODULE_ID, SYNC_OPTION } from "./constants.js";
 import { GeometryEngine } from "../geometry/geometry-engine.js";
+import { levelIds, sameLevels } from "./levels.js";
 
 /**
  * Movement-only walls that sit in the frame of a physically ajar door while the gap is
@@ -20,9 +21,12 @@ export class HelperWalls {
     return [...(scene?.walls ?? [])].filter(w => w.getFlag(MODULE_ID, HELPER_FLAG_KEY) === wallId);
   }
 
-  helperData(wallId, c) {
+  /** A helper sits on the same scene levels as its door (V14); no levels on V13. */
+  helperData(wallId, c, door = null) {
+    const levels = levelIds(door);
     return {
       c,
+      ...(levels.length ? { levels } : {}),
       move: this.adapter.movementValue("blocked"),
       sight: this.adapter.senseValue("transparent"),
       light: this.adapter.senseValue("transparent"),
@@ -44,8 +48,15 @@ export class HelperWalls {
       const remove = spec ? extra : [keep, ...extra].filter(Boolean);
       if (remove.length) await scene.deleteEmbeddedDocuments("Wall", remove.map(w => w.id), { [SYNC_OPTION]: true });
       if (!spec) return;
-      if (!keep) await scene.createEmbeddedDocuments("Wall", [this.helperData(wall.id, spec.c)], { [SYNC_OPTION]: true });
-      else if (keep.c.some((v, i) => v !== spec.c[i])) await keep.update({ c: spec.c }, { [SYNC_OPTION]: true });
+      if (!keep) {
+        await scene.createEmbeddedDocuments("Wall", [this.helperData(wall.id, spec.c, wall)], { [SYNC_OPTION]: true });
+        return;
+      }
+      // Follow the door: its frame position, and the levels it was moved to.
+      const changes = {};
+      if (keep.c.some((v, i) => v !== spec.c[i])) changes.c = spec.c;
+      if (!sameLevels(keep, wall)) changes.levels = levelIds(wall);
+      if (Object.keys(changes).length) await keep.update(changes, { [SYNC_OPTION]: true });
     } catch (err) {
       console.error(`${LOG_PREFIX} Could not update the helper wall of door ${wall.id}.`, err);
     }

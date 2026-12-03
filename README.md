@@ -6,7 +6,7 @@
 
 > Formerly developed under the internal codename **Universal Barrier System (UBS)**.
 
-**Version:** 0.11.0 · **Target:** Foundry Virtual Tabletop V13–V14 (checked against the V14 build 370 API) · **Status:** early development
+**Version:** 0.12.0 · **Target:** Foundry Virtual Tabletop V13–V14 (checked against the V14 build 370 API) · **Status:** early development
 
 Threshold is a system-agnostic layer over native Foundry walls. A wall gets a **barrier profile**: independent channels for movement, vision, light, sound, cover and ballistics, plus a state, a material and interaction rules. Threshold works out which channels apply in the current state and writes them to the wall's native settings, so Foundry's own movement and vision engine keeps doing the actual work.
 
@@ -103,6 +103,7 @@ await thr.barriers.setAjar(wall, 0.5);      // 45°, or half slid back
 - **Movement:** Foundry tests movement along a single line from the token's centre, so a crack would let any token through. While the gap is narrower than **Passable from a gap of** (default 1 grid square), Threshold keeps a movement-only helper wall in the door frame. Helper walls are created, moved and deleted with their door; their sheet says so.
 - **From the map:** hold **Alt** and scroll over a door's icon: scrolling up opens it further, down pushes it to (5% / 4.5° per notch; at 0 the door closes). Players can do this on doors whose profile lets players operate them (not locked, not secret); their client sends a request that the active GM's client checks and applies.
 - **Door controls:** clicking an ajar door's control opens it fully (the leaf goes back to the frame and Foundry's door animation plays); clicking again closes it.
+- **Scene levels (V14):** a helper wall sits on the same levels as its door and follows it to other levels. Barrier textures, durability bars and Alt + wheel only apply to the level being viewed.
 - **Moving a door by hand:** dragging an endpoint of a physical door makes the new position its closed position (an ajar door is closed first).
 - Turn physical opening off to fall back to the approximation (ajar = limited sight, sound passes).
 

@@ -1,5 +1,27 @@
 [
   {
+    "version": "0.12.0",
+    "date": "2026-12-03",
+    "pl": {
+      "gm": [
+        "Obsługa poziomów sceny z Foundry V14: ściana pomocnicza uchylonych drzwi stoi na tych samych poziomach co drzwi i przenosi się razem z nimi.",
+        "Tekstury, paski wytrzymałości i Alt + kółko działają tylko dla przeszkód z oglądanego poziomu."
+      ],
+      "players": [
+        "Na mapach z poziomami Alt + kółko działa na drzwiach z poziomu, który oglądasz."
+      ]
+    },
+    "en": {
+      "gm": [
+        "Foundry V14 scene levels: a door's helper wall sits on the same levels as the door and moves with it.",
+        "Textures, durability bars and Alt + wheel apply only to barriers on the viewed level."
+      ],
+      "players": [
+        "On maps with levels, Alt + wheel works on doors of the level you are viewing."
+      ]
+    }
+  },
+  {
     "version": "0.11.0",
     "date": "2026-12-01",
     "pl": {

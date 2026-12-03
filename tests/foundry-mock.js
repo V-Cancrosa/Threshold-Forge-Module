@@ -46,6 +46,8 @@ export class MockWall {
   }
   get ds() { return this._source.ds; }
   get c() { return this._source.c; }
+  /** Like Foundry V14: initialised as a Set, stored as an array. Undefined on V13. */
+  get levels() { return this._source.levels ? new Set(this._source.levels) : undefined; }
   getFlag(scope, key) { return this._source.flags[scope]?.[key]; }
   async setFlag(scope, key, value) { (this._source.flags[scope] ??= {})[key] = structuredClone(value); }
   async unsetFlag(scope, key) { delete this._source.flags[scope]?.[key]; }

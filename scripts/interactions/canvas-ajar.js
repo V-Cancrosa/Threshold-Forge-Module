@@ -1,4 +1,5 @@
 import { FLAG_KEY, LOG_PREFIX, MODULE_ID } from "../core/constants.js";
+import { onViewedLevel } from "../core/levels.js";
 
 export const SOCKET = `module.${MODULE_ID}`;
 /** One wheel notch moves the door by this much (0.05 = 4.5° or 5% slid back). */
@@ -57,7 +58,7 @@ export class CanvasAjar {
     let best = null;
     let bestDistance = radius;
     for (const wall of canvas.scene?.walls ?? []) {
-      if (!wall.door) continue;
+      if (!wall.door || !onViewedLevel(wall)) continue;
       const control = wall.object?.doorControl;
       if (!game.user.isGM && !control?.visible) continue;
       const [x0, y0, x1, y1] = wall.c;

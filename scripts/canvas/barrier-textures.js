@@ -1,5 +1,6 @@
 import { FLAG_KEY, LOG_PREFIX, MODULE_ID } from "../core/constants.js";
 import { PropertyEngine } from "../properties/property-engine.js";
+import { onViewedLevel } from "../core/levels.js";
 
 /** Draw order inside the primary group: above tiles and drawings, below tokens. */
 const SORT_LAYER = 650;
@@ -62,6 +63,8 @@ export class BarrierTextures {
     const gridSize = canvas.grid?.size ?? canvas.scene.grid?.size ?? 100;
     const wanted = [];
     for (const wall of canvas.scene.walls) {
+      // V14 redraws the canvas when the viewed level changes; draw only this level's barriers.
+      if (!onViewedLevel(wall)) continue;
       const barrier = wall.getFlag(MODULE_ID, FLAG_KEY);
       const src = drawnTexture(barrier);
       if (src) wanted.push({ wall, src, thickness: barrier.appearance?.thickness ?? 0.07, repeat: barrier.appearance?.repeat !== false });

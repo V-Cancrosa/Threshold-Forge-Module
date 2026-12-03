@@ -70,7 +70,7 @@
 <p>Preset doors use <b>physical opening</b>: when ajar, the leaf really swings on its hinge (sliding doors retract into the frame), and Foundry works out what can be seen through the gap.</p>
 <ul><li><b>From the map:</b> hold <b>Alt</b> and scroll over the door icon. Up: wider, down: push to. At 0 the door closes.</li>
 <li><b>On the tab:</b> opening slider, hinge, direction and a live schematic.</li>
-<li>While the gap is narrower than the threshold (default 1 square), a <b>helper wall</b> in the frame blocks movement only. The module creates and removes it; don't edit it.</li>
+<li>While the gap is narrower than the threshold (default 1 square), a <b>helper wall</b> in the frame blocks movement only. The module creates and removes it; don't edit it. On maps with levels (V14) it sits on the same levels as its door.</li>
 <li>Clicking the icon of a door that is ajar opens it fully; clicking again closes it.</li></ul><figure class="thr-fig"><svg viewBox="0 0 560 130" role="img" aria-label="Which end is A and which is B">
 <line x1="60" y1="60" x2="300" y2="60" class="s-leaf"/>
 <circle cx="60" cy="60" r="7" class="s-hinge"/><circle cx="300" cy="60" r="7" class="s-end"/>
@@ -98,7 +98,7 @@ await thr.repair();     // full repair</code></pre>
 <section data-guide-section="appearance" data-audience="gm"><h2 id="thr-guide-appearance">Appearance and textures</h2>
 <p>In <b>Appearance</b> pick one of the 16 bundled textures or any image of your own with the browse button.</p>
 <ul><li><b>Doors</b> use Foundry's animated doors: the texture swings, slides, rises or descends when opening.</li>
-<li><b>Other barriers</b> (bars, windows, force field, barricade) are drawn by the module, below tokens and above tiles; fog of war hides them like tiles.</li>
+<li><b>Other barriers</b> (bars, windows, force field, barricade) are drawn by the module, below tokens and above tiles; fog of war hides them like tiles. On maps with levels, only the viewed level's barriers are shown.</li>
 <li><b>Thickness</b> is in grid squares; thin by default so the barrier doesn't cover the map.</li></ul></section>
 <section data-guide-section="settings" data-audience="gm"><h2 id="thr-guide-settings">Module settings</h2>
 <ul><li><b>Apply profiles to native walls</b>: off means profiles are stored as data only.</li>

@@ -156,7 +156,7 @@ def guide_pl(L):
 <p>Drzwi z presetów mają <b>fizyczne uchylanie</b>: po uchyleniu skrzydło naprawdę obraca się na zawiasie (drzwi przesuwne wsuwają się w futrynę), a Foundry samo liczy, co widać przez szczelinę.</p>
 <ul><li><b>Z mapy:</b> przytrzymaj <b>Alt</b> i przewiń kółkiem nad ikoną drzwi. W górę: szerzej, w dół: przymknij. Przy 0 drzwi się zamykają.</li>
 <li><b>W zakładce:</b> suwak stopnia uchylenia, zawias, kierunek i schemat na żywo.</li>
-<li>Dopóki szczelina jest węższa niż ustawiony próg (domyślnie 1 pole), w futrynie stoi <b>ściana pomocnicza</b>, która blokuje tylko ruch. Moduł tworzy ją i usuwa sam; nie edytuj jej.</li>
+<li>Dopóki szczelina jest węższa niż ustawiony próg (domyślnie 1 pole), w futrynie stoi <b>ściana pomocnicza</b>, która blokuje tylko ruch. Moduł tworzy ją i usuwa sam; nie edytuj jej. Na mapach z poziomami (V14) stoi na tych samych poziomach co drzwi.</li>
 <li>Kliknięcie ikony uchylonych drzwi otwiera je do końca, kolejne zamyka.</li></ul>''' + fig_hinge(L) + '''
 <p>Jeśli drzwi obracają się na złym końcu, przełącz <b>Zawias</b> na drugi koniec. Jeśli w złą stronę, zmień <b>Kierunek</b>.</p>''')
     s += section("durability","gm","Wytrzymałość i obrażenia", fig_durability(L) + '''
@@ -169,7 +169,7 @@ await thr.repair();     // pełna naprawa</code></pre>
     s += section("appearance","gm","Wygląd i tekstury", '''
 <p>W sekcji <b>Wygląd</b> wybierasz jedną z 16 wbudowanych tekstur albo dowolny własny obraz przyciskiem przeglądania plików.</p>
 <ul><li><b>Drzwi</b> korzystają z animowanych drzwi Foundry: tekstura obraca się, przesuwa, unosi lub opuszcza przy otwieraniu.</li>
-<li><b>Inne przeszkody</b> (kraty, okna, pole siłowe, barykada) rysuje moduł, pod żetonami i nad kafelkami; mgła wojny ukrywa je jak kafelki.</li>
+<li><b>Inne przeszkody</b> (kraty, okna, pole siłowe, barykada) rysuje moduł, pod żetonami i nad kafelkami; mgła wojny ukrywa je jak kafelki. Na mapach z poziomami widać tylko przeszkody z oglądanego poziomu.</li>
 <li><b>Grubość</b> podajesz w polach siatki; domyślnie jest cienka, żeby przeszkoda nie zasłaniała mapy.</li></ul>''')
     s += section("settings","gm","Ustawienia modułu", '''
 <ul><li><b>Stosuj profile do natywnych ścian</b>: wyłączone oznacza, że profil jest tylko zapisanymi danymi.</li>
@@ -227,7 +227,7 @@ def guide_en(L):
 <p>Preset doors use <b>physical opening</b>: when ajar, the leaf really swings on its hinge (sliding doors retract into the frame), and Foundry works out what can be seen through the gap.</p>
 <ul><li><b>From the map:</b> hold <b>Alt</b> and scroll over the door icon. Up: wider, down: push to. At 0 the door closes.</li>
 <li><b>On the tab:</b> opening slider, hinge, direction and a live schematic.</li>
-<li>While the gap is narrower than the threshold (default 1 square), a <b>helper wall</b> in the frame blocks movement only. The module creates and removes it; don't edit it.</li>
+<li>While the gap is narrower than the threshold (default 1 square), a <b>helper wall</b> in the frame blocks movement only. The module creates and removes it; don't edit it. On maps with levels (V14) it sits on the same levels as its door.</li>
 <li>Clicking the icon of a door that is ajar opens it fully; clicking again closes it.</li></ul>''' + fig_hinge(L) + '''
 <p>If a door swings on the wrong end, switch <b>Hinge</b> to the other end. If it swings the wrong way, change <b>Swings</b>.</p>''')
     s += section("durability","gm","Durability and damage", fig_durability(L) + '''
@@ -240,7 +240,7 @@ await thr.repair();     // full repair</code></pre>
     s += section("appearance","gm","Appearance and textures", '''
 <p>In <b>Appearance</b> pick one of the 16 bundled textures or any image of your own with the browse button.</p>
 <ul><li><b>Doors</b> use Foundry's animated doors: the texture swings, slides, rises or descends when opening.</li>
-<li><b>Other barriers</b> (bars, windows, force field, barricade) are drawn by the module, below tokens and above tiles; fog of war hides them like tiles.</li>
+<li><b>Other barriers</b> (bars, windows, force field, barricade) are drawn by the module, below tokens and above tiles; fog of war hides them like tiles. On maps with levels, only the viewed level's barriers are shown.</li>
 <li><b>Thickness</b> is in grid squares; thin by default so the barrier doesn't cover the map.</li></ul>''')
     s += section("settings","gm","Module settings", '''
 <ul><li><b>Apply profiles to native walls</b>: off means profiles are stored as data only.</li>

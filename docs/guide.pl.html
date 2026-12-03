@@ -70,7 +70,7 @@
 <p>Drzwi z presetów mają <b>fizyczne uchylanie</b>: po uchyleniu skrzydło naprawdę obraca się na zawiasie (drzwi przesuwne wsuwają się w futrynę), a Foundry samo liczy, co widać przez szczelinę.</p>
 <ul><li><b>Z mapy:</b> przytrzymaj <b>Alt</b> i przewiń kółkiem nad ikoną drzwi. W górę: szerzej, w dół: przymknij. Przy 0 drzwi się zamykają.</li>
 <li><b>W zakładce:</b> suwak stopnia uchylenia, zawias, kierunek i schemat na żywo.</li>
-<li>Dopóki szczelina jest węższa niż ustawiony próg (domyślnie 1 pole), w futrynie stoi <b>ściana pomocnicza</b>, która blokuje tylko ruch. Moduł tworzy ją i usuwa sam; nie edytuj jej.</li>
+<li>Dopóki szczelina jest węższa niż ustawiony próg (domyślnie 1 pole), w futrynie stoi <b>ściana pomocnicza</b>, która blokuje tylko ruch. Moduł tworzy ją i usuwa sam; nie edytuj jej. Na mapach z poziomami (V14) stoi na tych samych poziomach co drzwi.</li>
 <li>Kliknięcie ikony uchylonych drzwi otwiera je do końca, kolejne zamyka.</li></ul><figure class="thr-fig"><svg viewBox="0 0 560 130" role="img" aria-label="Który koniec to A, a który B">
 <line x1="60" y1="60" x2="300" y2="60" class="s-leaf"/>
 <circle cx="60" cy="60" r="7" class="s-hinge"/><circle cx="300" cy="60" r="7" class="s-end"/>
@@ -98,7 +98,7 @@ await thr.repair();     // pełna naprawa</code></pre>
 <section data-guide-section="appearance" data-audience="gm"><h2 id="thr-guide-appearance">Wygląd i tekstury</h2>
 <p>W sekcji <b>Wygląd</b> wybierasz jedną z 16 wbudowanych tekstur albo dowolny własny obraz przyciskiem przeglądania plików.</p>
 <ul><li><b>Drzwi</b> korzystają z animowanych drzwi Foundry: tekstura obraca się, przesuwa, unosi lub opuszcza przy otwieraniu.</li>
-<li><b>Inne przeszkody</b> (kraty, okna, pole siłowe, barykada) rysuje moduł, pod żetonami i nad kafelkami; mgła wojny ukrywa je jak kafelki.</li>
+<li><b>Inne przeszkody</b> (kraty, okna, pole siłowe, barykada) rysuje moduł, pod żetonami i nad kafelkami; mgła wojny ukrywa je jak kafelki. Na mapach z poziomami widać tylko przeszkody z oglądanego poziomu.</li>
 <li><b>Grubość</b> podajesz w polach siatki; domyślnie jest cienka, żeby przeszkoda nie zasłaniała mapy.</li></ul></section>
 <section data-guide-section="settings" data-audience="gm"><h2 id="thr-guide-settings">Ustawienia modułu</h2>
 <ul><li><b>Stosuj profile do natywnych ścian</b>: wyłączone oznacza, że profil jest tylko zapisanymi danymi.</li>

@@ -1,5 +1,6 @@
 import { FLAG_KEY, MODULE_ID } from "../core/constants.js";
 import { PropertyEngine } from "../properties/property-engine.js";
+import { onViewedLevel } from "../core/levels.js";
 
 /** Bar colour as a number, matching the sheet's ramp (green → red). */
 export function integrityColorNumber(ratio) {
@@ -69,6 +70,7 @@ export class DurabilityBars {
     if (mode === "none" || (mode === "gm" && !game.user.isGM)) return;
     const gridSize = canvas.grid?.size ?? canvas.scene?.grid?.size ?? 100;
     for (const wall of canvas.scene?.walls ?? []) {
+      if (!onViewedLevel(wall)) continue;
       const integrity = barFor(wall.getFlag(MODULE_ID, FLAG_KEY));
       if (!integrity) continue;
       const bar = this.drawBar(barGeometry(wall.c, gridSize), integrity);
