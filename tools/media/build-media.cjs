@@ -1,10 +1,11 @@
-// Renders the package images in assets/media from cover.html and icon.html.
+// Render legacy preview artwork only; do not overwrite canonical branding.
 // Usage (needs Playwright + Chromium): node tools/media/build-media.cjs
 const path = require("path");
 const { chromium } = require("playwright");
 (async () => {
   const dir = __dirname;
-  const out = path.join(dir, "..", "..", "assets", "media");
+  const out = path.join(dir, "legacy-preview");
+  require("fs").mkdirSync(out, { recursive: true });
   const browser = await chromium.launch();
   for (const [name, w, h, transparent] of [["cover", 1600, 900, false], ["icon", 512, 512, true]]) {
     const page = await browser.newPage({ viewport: { width: w, height: h } });

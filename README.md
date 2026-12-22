@@ -2,11 +2,15 @@
 
 ![Threshold — Environment Interaction Framework](assets/media/cover.png)
 
+> **EN:** Every threshold is a promise or a warning. A gate may reveal the road beyond yet forbid passage; a curtain may hide a secret without silencing a whisper. Some doors yield to a touch, others to a key, and others only to ruin. Let every barrier keep its own laws.
+>
+> **PL:** Każdy próg jest obietnicą albo ostrzeżeniem. Krata może odsłaniać dalszą drogę, lecz zabraniać przejścia; zasłona skrywa sekret, nie tłumiąc szeptu. Jedne drzwi ustępują pod dotykiem, inne przed kluczem, a jeszcze inne dopiero pod naporem zniszczenia. Niech każda przeszkoda rządzi się własnymi prawami.
+
 *Advanced spatial barriers, perception and environmental interaction for Foundry VTT.*
 
 > Formerly developed under the internal codename **Universal Barrier System (UBS)**.
 
-**Version:** 0.12.0 · **Target:** Foundry Virtual Tabletop V13–V14 (checked against the V14 build 370 API) · **Status:** early development
+**Version:** 0.12.1 · **Target:** Foundry Virtual Tabletop V13–V14 (checked against the V14 build 370 API) · **Status:** early development
 
 Threshold is a system-agnostic layer over native Foundry walls. A wall gets a **barrier profile**: independent channels for movement, vision, light, sound, cover and ballistics, plus a state, a material and interaction rules. Threshold works out which channels apply in the current state and writes them to the wall's native settings, so Foundry's own movement and vision engine keeps doing the actual work.
 
