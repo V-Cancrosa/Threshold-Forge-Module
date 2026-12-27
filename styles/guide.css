@@ -1,0 +1,209 @@
+/* Threshold: the welcome / guide window. A stone doorway above, the keeper's board below.
+   Selectors start with the window's id so that system and world themes don't repaint it. */
+
+#threshold-guide .window-content { padding: 0; overflow: hidden; display: flex; flex-direction: column; min-height: 0; background: #15120f; }
+#threshold-guide .thr-guide {
+  --thr-open: 0;
+  --thr-accent: #f0a04b;
+  --thr-red: #cf4a35;
+  --thr-green: #57b36a;
+  --thr-yellow: #e0a52c;
+  --thr-line: rgba(214, 178, 132, 0.24);
+  --thr-text: #ddd2c2;
+  --thr-title: #f4e6cf;
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-gutter: auto;
+  scrollbar-color: #7a5a38 transparent;
+  color: var(--thr-text);
+  background: #1a1613;
+}
+#threshold-guide .thr-guide > section { padding: 1rem 1.4rem; }
+#threshold-guide .thr-guide a { color: var(--thr-accent); }
+#threshold-guide .thr-guide :is(h1, h2, h3) {
+  border: none;
+  color: var(--thr-title);
+  font-family: "Modesto Condensed", "Amiri", serif;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  text-transform: none;
+}
+#threshold-guide .thr-guide h2 { margin: 0 0 0.6rem; padding: 0; font-size: 1.65rem; line-height: 1.15; }
+#threshold-guide .thr-guide h3 { margin: 0.9rem 0 0.25rem; font-size: 1.25rem; }
+#threshold-guide .thr-guide :is(strong, b) { color: var(--thr-title); }
+#threshold-guide .thr-guide :is(:focus-visible) { outline: 2px solid var(--thr-accent); outline-offset: 2px; }
+
+/* ---- The doorway ---- */
+#threshold-guide .thr-gate { position: relative; flex: none; height: 280px; overflow: hidden; background: #1b1a1b; }
+#threshold-guide .thr-gate-scene { display: block; width: 100%; height: 100%; cursor: grab; touch-action: pan-y; }
+#threshold-guide .thr-gate-scene:active { cursor: grabbing; }
+#threshold-guide .thr-gate-scene:focus-visible { outline-offset: -4px; }
+#threshold-guide .thr-gate-title { position: absolute; left: 1.4rem; top: 3.4rem; max-width: 55%; pointer-events: none; }
+#threshold-guide .thr-gate-title a { pointer-events: auto; }
+#threshold-guide .thr-gate-title h1 {
+  margin: 0;
+  font-size: 4rem;
+  line-height: 0.95;
+  color: #f2e3ca;
+  text-shadow: 0 2px 0 #0b0908, 0 3px 10px #000, 0 0 26px #000;
+}
+#threshold-guide .thr-gate-title p { margin: 0.35rem 0 0; color: #e6dccd; text-shadow: 0 1px 2px #000, 0 0 9px #000, 0 0 9px #000; }
+#threshold-guide .thr-gate-title .thr-gate-version { margin-top: 0.15rem; }
+#threshold-guide .thr-gate-hint {
+  position: absolute; left: 1.4rem; bottom: 0.6rem; margin: 0; max-width: 55%;
+  color: #d8cdbd; font-size: var(--font-size-13, 13px); line-height: 1.3; text-shadow: 0 1px 2px #000, 0 0 8px #000; pointer-events: none;
+}
+#threshold-guide .thr-gate-scene.thr-gate-plain { visibility: hidden; }
+#threshold-guide .thr-gate:has(.thr-gate-plain) { height: 150px; }
+#threshold-guide .thr-gate:has(.thr-gate-plain) .thr-gate-title { top: 1rem; }
+#threshold-guide .thr-gate:has(.thr-gate-plain) .thr-gate-hint { display: none; }
+
+/* ---- What hangs in the arch, and what gets past it. The lamplight falls onto this shelf. ---- */
+#threshold-guide .thr-guide > .thr-gate-panel {
+  flex: none;
+  padding-top: 0.9rem;
+  border-top: 3px solid #0c0a09;
+  border-bottom: 1px solid #000;
+  background:
+    radial-gradient(60% 150% at 72% 0, rgba(255, 150, 60, calc(var(--thr-open) * 0.36)), transparent 75%),
+    linear-gradient(#2c2622, #211c18);
+}
+#threshold-guide .thr-gate-barriers { display: flex; flex-wrap: wrap; gap: 0.35rem; }
+#threshold-guide .thr-gate-barriers button {
+  flex: 1 1 auto; width: auto; height: auto; min-height: 2rem; margin: 0; padding: 0.3rem 0.65rem;
+  border: 1px solid #0b0908; border-radius: 3px;
+  background: linear-gradient(#4a4038, #352d27); color: #e9dcc8;
+  box-shadow: inset 0 1px 0 rgba(255, 230, 195, 0.18), 0 2px 0 #0b0908;
+  font: inherit; font-size: var(--font-size-13, 13px); line-height: 1.2; letter-spacing: 0; text-transform: none; cursor: pointer;
+}
+#threshold-guide .thr-gate-barriers button:hover { background: linear-gradient(#5b4d41, #42372e); }
+#threshold-guide .thr-gate-barriers button[aria-pressed="true"] {
+  background: linear-gradient(#e08f3c, #b8661f); color: #1c0f04; font-weight: 700;
+  box-shadow: inset 0 2px 4px rgba(60, 20, 0, 0.45); transform: translateY(2px);
+}
+#threshold-guide .thr-gate-state { margin: 0.9rem 0 0.4rem; color: #c5b8a5; }
+#threshold-guide .thr-gate-lamps { display: grid; grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr)); gap: 0.4rem; margin: 0; padding: 0; list-style: none; }
+#threshold-guide .thr-gate-lamps li {
+  --lamp: var(--thr-red);
+  display: grid; grid-template-columns: 1.5rem 1fr auto; align-items: center; column-gap: 0.4rem; margin: 0; padding: 0.4rem 0.5rem;
+  border-radius: 3px; background: #14110f; box-shadow: inset 0 2px 5px #000, 0 1px 0 rgba(255, 230, 195, 0.1);
+  line-height: 1.2;
+}
+#threshold-guide .thr-gate-lamps li[data-level="partial"] { --lamp: var(--thr-yellow); }
+#threshold-guide .thr-gate-lamps li[data-level="open"] { --lamp: var(--thr-green); }
+#threshold-guide .thr-gate-lamps i { font-size: 1.1rem; text-align: center; color: var(--lamp); filter: drop-shadow(0 0 5px var(--lamp)); transition: color 0.35s, filter 0.35s; }
+#threshold-guide .thr-gate-lamps span { font-size: var(--font-size-13, 13px); color: #b9ad9b; }
+#threshold-guide .thr-gate-lamps b { font-size: var(--font-size-13, 13px); color: color-mix(in srgb, var(--lamp) 55%, #fff); transition: color 0.35s; }
+
+/* ---- News: an iron plate bolted to the wall ---- */
+#threshold-guide .thr-guide > .thr-guide-news {
+  flex: none;
+  margin: 1.1rem 1.4rem 0.4rem;
+  padding: 1rem 1.7rem 0.9rem;
+  border: 1px solid #080707;
+  border-radius: 4px;
+  background:
+    radial-gradient(circle at 11px 11px, #a09789 0 1.5px, #4c4640 2px 4px, transparent 5px),
+    radial-gradient(circle at calc(100% - 11px) 11px, #a09789 0 1.5px, #4c4640 2px 4px, transparent 5px),
+    radial-gradient(circle at 11px calc(100% - 11px), #a09789 0 1.5px, #4c4640 2px 4px, transparent 5px),
+    radial-gradient(circle at calc(100% - 11px) calc(100% - 11px), #a09789 0 1.5px, #4c4640 2px 4px, transparent 5px),
+    linear-gradient(170deg, #37322e, #262220 60%, #2d2825);
+  box-shadow: inset 0 1px 0 rgba(255, 240, 220, 0.16), 0 5px 12px rgba(0, 0, 0, 0.5);
+}
+#threshold-guide .thr-guide-news > h2 { margin-bottom: 0.1rem; }
+#threshold-guide .thr-guide-news > h2 i { display: none; }
+#threshold-guide .thr-guide-news ul { margin: 0.4rem 0; padding-left: 1.2rem; }
+#threshold-guide .thr-guide-news li { margin: 0.3rem 0; line-height: 1.45; }
+#threshold-guide .thr-guide-date { margin: 0; font-size: var(--font-size-12, 12px); color: #b0a390; font-family: inherit; font-weight: normal; }
+#threshold-guide .thr-guide-earlier { margin-top: 0.6rem; border-top: 1px solid var(--thr-line); padding-top: 0.5rem; }
+#threshold-guide .thr-guide-earlier summary { cursor: pointer; font-weight: bold; }
+#threshold-guide .thr-guide-quiet { color: #b0a390; font-style: italic; }
+
+/* ---- The manual ---- */
+#threshold-guide .thr-guide-manual-title i { color: var(--thr-accent); font-size: 1.2rem; margin-right: 0.25rem; }
+/* Chapters hang on hooks like the keeper's key tags. */
+#threshold-guide .thr-guide-toc { display: flex; flex-wrap: wrap; gap: 0.45rem 0.5rem; margin-bottom: 1.5rem; padding-top: 0.45rem; border-top: 3px solid #4a3a2a; }
+#threshold-guide .thr-guide-toc[hidden] { display: none; }
+#threshold-guide .thr-guide .thr-guide-toc a {
+  position: relative; padding: 0.3rem 0.7rem 0.3rem 1.45rem; border-radius: 3px 9px 9px 3px;
+  background: linear-gradient(#c79a5c, #a67a40); color: #20140a; font-size: var(--font-size-13, 13px); font-weight: 600; text-decoration: none; text-shadow: none;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 240, 205, 0.5);
+  transform-origin: 0.7rem 50%; transition: rotate 0.25s; cursor: pointer;
+}
+#threshold-guide .thr-guide-toc a::before { content: ""; position: absolute; left: 0.5rem; top: 50%; width: 0.5rem; height: 0.5rem; margin-top: -0.25rem; border-radius: 50%; background: #1a1613; box-shadow: inset 0 1px 2px #000, 0 1px 0 rgba(255, 240, 205, 0.6); }
+#threshold-guide .thr-guide-toc a:hover { background: linear-gradient(#e0b26e, #bd8d4c); rotate: 3deg; }
+#threshold-guide .thr-guide-body section { margin-bottom: 1.8rem; scroll-margin-top: 0.8rem; }
+#threshold-guide .thr-guide-body :is(p, li) { line-height: 1.55; }
+#threshold-guide .thr-guide-body :is(ul, ol) { padding-left: 1.3rem; }
+#threshold-guide .thr-guide-body pre { padding: 0.6rem 0.75rem; border-radius: 4px; background: #0e0c0a; color: #e8d9c0; overflow-x: auto; font-size: var(--font-size-12, 12px); }
+#threshold-guide .thr-guide-body code { font-family: var(--font-mono, monospace); background: none; color: inherit; }
+
+/* ---- The sill ---- */
+#threshold-guide .thr-guide-footer {
+  position: sticky; bottom: 0; z-index: 2; flex: none;
+  display: flex; align-items: center; justify-content: space-between; gap: 1rem; margin-top: auto; padding: 0.65rem 1.4rem;
+  border-top: 2px solid #0c0a09; background: linear-gradient(#342d28, #25201c); box-shadow: inset 0 1px 0 rgba(255, 230, 195, 0.14), 0 -8px 14px rgba(0, 0, 0, 0.35);
+}
+#threshold-guide .thr-guide-footer label { display: inline-flex; align-items: center; gap: 0.4rem; color: var(--thr-text); cursor: pointer; }
+#threshold-guide .thr-guide-footer button {
+  width: auto; height: auto; margin: 0; padding: 0.45rem 1.3rem; border: 1px solid #0b0908; border-radius: 3px;
+  background: linear-gradient(#e08f3c, #b8661f); color: #1c0f04; font-weight: 700; cursor: pointer;
+  box-shadow: inset 0 1px 0 rgba(255, 235, 200, 0.5), 0 2px 0 #0b0908;
+}
+#threshold-guide .thr-guide-footer button:hover { background: linear-gradient(#f3a552, #cc7729); }
+#threshold-guide .thr-guide-footer button:active { transform: translateY(2px); box-shadow: inset 0 2px 4px rgba(60, 20, 0, 0.5); }
+
+@media (prefers-reduced-motion: reduce) {
+  #threshold-guide .thr-guide * { transition: none !important; }
+}
+
+/* Illustrations: theme-aware via currentColor and the accent colour. */
+.thr-fig { margin: 0.5rem 0 0.9rem; }
+.thr-fig svg { display: block; width: 100%; height: auto; max-height: 15rem; border-radius: 8px; background: rgba(127, 127, 127, 0.08); }
+.thr-fig figcaption { margin-top: 0.3rem; font-size: var(--font-size-12, 12px); opacity: 0.7; text-align: center; }
+.thr-fig .s-text { fill: currentColor; font-size: 14px; font-family: inherit; }
+.thr-fig .s-small { font-size: 12px; }
+.thr-fig .s-bold { font-weight: bold; }
+.thr-fig .s-mono { font-family: var(--font-mono, monospace); font-size: 13px; }
+.thr-fig .s-muted-text { opacity: 0.65; }
+.thr-fig .s-accent-text { fill: var(--thr-accent); }
+.thr-fig .s-red-text { fill: var(--thr-red); font-size: 18px; }
+.thr-fig .s-panel { fill: rgba(127, 127, 127, 0.12); stroke: var(--thr-line); }
+.thr-fig .s-panel2 { fill: rgba(127, 127, 127, 0.18); }
+.thr-fig .s-input { fill: rgba(0, 0, 0, 0.25); stroke: var(--thr-line); }
+.thr-fig .s-button { fill: rgba(127, 127, 127, 0.3); }
+.thr-fig .s-stroke { fill: none; stroke: currentColor; stroke-width: 1.5; }
+.thr-fig .s-muted-line { stroke: var(--thr-line); stroke-width: 2; }
+.thr-fig .s-accent-line { stroke: var(--thr-accent); stroke-width: 3; }
+.thr-fig .s-badge { fill: var(--thr-accent); }
+.thr-fig .s-badge-text { fill: #1b1b1b; font-weight: bold; font-size: 13px; }
+.thr-fig .s-arrow { fill: none; stroke: var(--thr-accent); stroke-width: 2; stroke-dasharray: 5 4; }
+.thr-guide .s-arrow-head { fill: var(--thr-accent); }
+.thr-guide .s-arrow-head-g { fill: var(--thr-green); }
+.thr-fig .s-faded { opacity: 0.35; }
+.thr-fig .s-redf { fill: color-mix(in srgb, var(--thr-red) 55%, transparent); }
+.thr-fig .s-greenf { fill: color-mix(in srgb, var(--thr-green) 50%, transparent); }
+.thr-fig .s-yellowf { fill: color-mix(in srgb, var(--thr-yellow) 50%, transparent); }
+.thr-fig .s-outline { stroke: var(--thr-accent); stroke-width: 2; }
+.thr-fig .s-dot { fill: var(--thr-accent); }
+.thr-fig .s-wall-line { stroke: #8a8a8a; stroke-width: 8; stroke-linecap: round; }
+.thr-fig .s-door-line { stroke: #8a5a30; stroke-width: 6; }
+.thr-fig .s-glass-line { stroke: #8fd3f0; stroke-width: 5; }
+.thr-fig .s-range { fill: color-mix(in srgb, var(--thr-accent) 10%, transparent); stroke: var(--thr-accent); stroke-width: 1.5; stroke-dasharray: 6 5; }
+.thr-fig .s-token-green { fill: var(--thr-green); stroke: #111; stroke-width: 1.5; }
+.thr-fig .s-token-red { fill: var(--thr-red); stroke: #111; stroke-width: 1.5; }
+.thr-fig .s-ray-green { stroke: var(--thr-green); stroke-width: 2; }
+.thr-fig .s-ray-red { stroke: var(--thr-red); stroke-width: 2; stroke-dasharray: 4 4; }
+.thr-fig .s-leaf { stroke: var(--thr-accent); stroke-width: 7; stroke-linecap: round; }
+.thr-fig .s-helper { stroke: var(--thr-red); stroke-width: 3; stroke-dasharray: 7 5; }
+.thr-fig .s-arc { fill: none; stroke: currentColor; stroke-opacity: 0.4; stroke-dasharray: 3 4; }
+.thr-fig .s-hinge { fill: #f5f5f5; stroke: #222; stroke-width: 2; }
+.thr-fig .s-end { fill: none; stroke: currentColor; stroke-width: 2; }
+.thr-fig .s-mouse { fill: rgba(127, 127, 127, 0.15); stroke: currentColor; stroke-width: 2; }
+.thr-fig .s-wheel { fill: var(--thr-accent); }
+.thr-fig .s-bar-bg { fill: rgba(0, 0, 0, 0.55); }
+.thr-fig .s-bar-yellow { fill: #e3b400; }

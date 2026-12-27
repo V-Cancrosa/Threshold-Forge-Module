@@ -34,7 +34,8 @@
     "scripts/main.js"
   ],
   "styles": [
-    "styles/threshold.css"
+    "styles/threshold.css",
+    "styles/guide.css"
   ],
   "languages": [
     {

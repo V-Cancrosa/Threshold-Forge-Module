@@ -218,6 +218,11 @@
     },
     "Guide": {
       "Title": "Threshold — guide",
+      "Gate": {
+        "Leaf": "Door leaf",
+        "Panel": "What this barrier lets through",
+        "Hint": "Drag the door, or hold Alt and scroll, just as on the map."
+      },
       "Tagline": "Environment Interaction Framework",
       "WhatsNew": "What's new in",
       "Earlier": "Earlier updates you haven't seen",

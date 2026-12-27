@@ -60,3 +60,17 @@ test("rendered window: news, guide and escaped version", () => {
   const players = renderGuideHTML({ changelog, guideHtml: "", lang: "pl", isGM: false, version: "0.7.1", lastSeen: null, t: k => k });
   assert.match(players, /THRESHOLD.Guide.NothingForPlayers/);
 });
+
+test("the doorway shows real door profiles and judges them by the module's rules", async () => {
+  const { gateChannels } = await import("../scripts/ui/guide.js");
+  const { GATE_BARRIERS, stateForAngle } = await import("../scripts/ui/gate.js");
+  const barriers = readJSON("../profiles/barriers.json");
+  for (const id of Object.keys(GATE_BARRIERS)) assert.ok(barriers[id], id);
+  assert.deepEqual([0, 3, 40, 80, 105].map(stateForAngle), ["closed", "closed", "ajar", "open", "open"]);
+  const level = (id, state, channel) => gateChannels(barriers[id], state).find(c => c.channel === channel).level;
+  assert.equal(level("door", "closed", "light"), "blocked");
+  assert.equal(level("door", "ajar", "light"), "partial");
+  assert.equal(level("frosted-glass-door", "closed", "light"), "open");
+  assert.equal(level("frosted-glass-door", "closed", "vision"), "blocked");
+  for (const id of Object.keys(GATE_BARRIERS)) assert.ok(gateChannels(barriers[id], "open").every(c => c.level === "open"), id);
+});
