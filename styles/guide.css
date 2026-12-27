@@ -99,6 +99,11 @@
 #threshold-guide .thr-gate-lamps span { font-size: var(--font-size-13, 13px); color: #b9ad9b; }
 #threshold-guide .thr-gate-lamps b { font-size: var(--font-size-13, 13px); color: color-mix(in srgb, var(--lamp) 55%, #fff); transition: color 0.35s; }
 
+/* ---- A player's window: a scrap of lore under the door ---- */
+#threshold-guide .thr-guide > .thr-guide-lore { flex: none; padding: 1.2rem 1.8rem 0.4rem; border-top: 3px solid #0c0a09; }
+#threshold-guide .thr-guide-lore p { margin: 0; font-size: 1.05rem; font-style: italic; line-height: 1.55; color: var(--thr-title); }
+#threshold-guide .thr-guide-fresh :is(ul, li) { margin-block: 0.25rem; line-height: 1.5; }
+
 /* ---- News: an iron plate bolted to the wall ---- */
 #threshold-guide .thr-guide > .thr-guide-news {
   flex: none;
