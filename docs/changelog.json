@@ -1,5 +1,23 @@
 [
   {
+    "version": "0.12.4",
+    "date": "2026-12-27",
+    "pl": {
+      "gm": [
+        "Poprawka: drzwi w oknie przewodnika są teraz gotowym obrazem, więc widać je niezależnie od karty graficznej.",
+        "Okno przewodnika ma wersję dla graczy: drzwi, krótka ciekawostka i kilka wskazówek. Pełną instrukcję widzi tylko MG."
+      ],
+      "players": []
+    },
+    "en": {
+      "gm": [
+        "Fix: the door in the guide window is now a ready-made picture, so it shows whatever the graphics card.",
+        "The guide window has a player version: the door, a short curiosity and a few tips. Only the GM sees the full manual."
+      ],
+      "players": []
+    }
+  },
+  {
     "version": "0.12.3",
     "date": "2026-12-27",
     "pl": {
