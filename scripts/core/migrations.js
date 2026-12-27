@@ -16,24 +16,57 @@ export function migratedThickness(barrier) {
   return THICKNESS_0_9.get(thickness);
 }
 
-/** One-time data migrations, run by the active GM when the world loads. */
+/** Does this barrier get Foundry's animated door from Threshold? */
+export function needsDoorAnimationSync(barrier) {
+  return Boolean(barrier?.enabled !== false && (barrier?.interaction?.door ?? "none") !== "none" && barrier?.appearance?.texture);
+}
+
+/**
+ * One-time data migrations, numbered; each runs once per world, in order.
+ * - 1 (0.9): thin barriers still on a 0.7.x preset thickness
+ * - 2 (0.12.3): rewrite door animations so Foundry's opening follows Hinge and Swings
+ */
+const STEPS = [
+  {
+    version: 1,
+    label: "barrier texture(s) made thinner",
+    async apply(barriers, wall, barrier) {
+      const thickness = migratedThickness(barrier);
+      if (thickness === null) return false;
+      await barriers.update(wall, { appearance: { thickness } });
+      return true;
+    }
+  },
+  {
+    version: 2,
+    label: "door animation(s) aligned with Hinge and Swings",
+    async apply(barriers, wall, barrier) {
+      if (!needsDoorAnimationSync(barrier)) return false;
+      await barriers.sync(wall);
+      return true;
+    }
+  }
+];
+
+/** Run the steps this world has not had yet. Must only run on the active GM's client. */
 export async function runMigrations(barriers) {
   if (!game.users?.activeGM?.isSelf) return;
   const done = game.settings.get(MODULE_ID, "migrationVersion") ?? 0;
-  if (done >= 1) return;
-  let count = 0;
-  for (const scene of game.scenes ?? []) {
-    for (const wall of scene.walls ?? []) {
-      const thickness = migratedThickness(wall.getFlag(MODULE_ID, FLAG_KEY));
-      if (thickness === null) continue;
-      try {
-        await barriers.update(wall, { appearance: { thickness } });
-        count++;
-      } catch (err) {
-        console.warn(`${LOG_PREFIX} Could not migrate wall ${wall.id} in ${scene.name}.`, err);
+  for (const step of STEPS) {
+    if (step.version <= done) continue;
+    let count = 0;
+    for (const scene of game.scenes ?? []) {
+      for (const wall of scene.walls ?? []) {
+        const barrier = wall.getFlag(MODULE_ID, FLAG_KEY);
+        if (!barrier) continue;
+        try {
+          if (await step.apply(barriers, wall, barrier)) count++;
+        } catch (err) {
+          console.warn(`${LOG_PREFIX} Could not migrate wall ${wall.id} in ${scene.name}.`, err);
+        }
       }
     }
+    await game.settings.set(MODULE_ID, "migrationVersion", step.version);
+    if (count) console.info(`${LOG_PREFIX} Migration ${step.version}: ${count} ${step.label}.`);
   }
-  await game.settings.set(MODULE_ID, "migrationVersion", 1);
-  if (count) console.info(`${LOG_PREFIX} Made ${count} barrier texture(s) thinner (0.9 migration).`);
 }

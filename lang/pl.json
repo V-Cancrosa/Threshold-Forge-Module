@@ -126,7 +126,8 @@
       "LegendClosed": "wolna futryna",
       "LegendHelper": "ściana pomocnicza (blokuje tylko ruch)",
       "HelperNotice": "To pomocnicza ściana Threshold: blokuje przejście przez uchylone drzwi. Moduł tworzy ją, przesuwa i usuwa automatycznie razem z drzwiami.",
-      "WheelHint": "Na mapie: przytrzymaj Alt i przewiń kółkiem nad ikoną drzwi, żeby je uchylać lub przymykać. Gracze mogą to robić z drzwiami, których mogą używać; zmianę zatwierdza klient MG."
+      "WheelHint": "Na mapie: przytrzymaj Alt i przewiń kółkiem nad ikoną drzwi, żeby je uchylać lub przymykać. Gracze mogą to robić z drzwiami, których mogą używać; zmianę zatwierdza klient MG.",
+      "HingeHint": "Zawias i kierunek ustawiają też animację otwierania Foundry, więc drzwi otwierają się do końca na tym samym zawiasie i w tę samą stronę co przy uchyleniu."
     },
     "Error": {
       "Invalid": "Threshold: ściana nie została zapisana. {error}"

@@ -88,12 +88,19 @@ export class FoundryV14Adapter {
     }
     if (texture === "") return null;
     const a = barrier.appearance;
+    const type = a.animation ?? "swing";
+    // The sheet's Hinge and Swings drive Foundry's own opening animation too, so the
+    // door opens on the same hinge and to the same side as it stands ajar. DoorMesh
+    // pivots on the wall's start (A) unless flipped, and turns clockwise for direction 1.
+    const hingeAtB = barrier.geometry?.hinge === "b";
+    const swing = barrier.geometry?.swing === -1 ? -1 : 1;
+    const direction = type === "swing" ? swing : (a.direction === -1 ? -1 : 1);
     return {
-      type: a.animation ?? "swing",
+      type,
       texture,
       double: Boolean(a.double),
-      direction: a.direction === -1 ? -1 : 1,
-      flip: Boolean(a.flip),
+      direction,
+      flip: Boolean(a.flip) !== hingeAtB,
       duration: native?.animation?.duration ?? 750,
       strength: native?.animation?.strength ?? 1
     };

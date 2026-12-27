@@ -1,5 +1,27 @@
 [
   {
+    "version": "0.12.3",
+    "date": "2026-12-27",
+    "pl": {
+      "gm": [
+        "Poprawka: drzwi otwierane ikoną obracają się na zawiasie i w kierunku ustawionym w zakładce Threshold (wcześniej zawsze na początku ściany i w prawo).",
+        "Istniejące drzwi zostały poprawione automatycznie przy starcie świata."
+      ],
+      "players": [
+        "Drzwi otwierają się w stronę ustawioną przez MG, tak samo jak przy uchyleniu."
+      ]
+    },
+    "en": {
+      "gm": [
+        "Fix: doors opened with their icon now swing on the hinge and to the side set on the Threshold tab (before, always on the wall's start and clockwise).",
+        "Existing doors were fixed automatically when the world loaded."
+      ],
+      "players": [
+        "Doors open to the side the GM set, the same as when they stand ajar."
+      ]
+    }
+  },
+  {
     "version": "0.12.2",
     "date": "2026-12-27",
     "pl": {

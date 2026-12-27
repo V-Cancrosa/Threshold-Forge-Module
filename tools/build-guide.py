@@ -158,7 +158,7 @@ def guide_pl(L):
 <li><b>W zakładce:</b> suwak stopnia uchylenia, zawias, kierunek i schemat na żywo.</li>
 <li>Dopóki szczelina jest węższa niż ustawiony próg (domyślnie 1 pole), w futrynie stoi <b>ściana pomocnicza</b>, która blokuje tylko ruch. Moduł tworzy ją i usuwa sam; nie edytuj jej. Na mapach z poziomami (V14) stoi na tych samych poziomach co drzwi.</li>
 <li>Kliknięcie ikony uchylonych drzwi otwiera je do końca, kolejne zamyka.</li></ul>''' + fig_hinge(L) + '''
-<p>Jeśli drzwi obracają się na złym końcu, przełącz <b>Zawias</b> na drugi koniec. Jeśli w złą stronę, zmień <b>Kierunek</b>.</p>''')
+<p>Jeśli drzwi obracają się na złym końcu, przełącz <b>Zawias</b> na drugi koniec. Jeśli w złą stronę, zmień <b>Kierunek</b>. Oba ustawienia działają i przy uchyleniu, i przy pełnym otwarciu ikoną drzwi. W drzwiach dwuskrzydłowych ustaw lewemu skrzydłu zawias A, a prawemu zawias B z przeciwnym kierunkiem, żeby oba otwierały się na tę samą stronę.</p>''')
     s += section("durability","gm","Wytrzymałość i obrażenia", fig_durability(L) + '''
 <p>Zniszczalne przeszkody mają wytrzymałość z materiału (drewno 30, szkło 15…). Pod nimi na mapie widać pasek; kto go widzi, ustawisz w opcjach modułu.</p>
 <p>Zaznacz ścianę i użyj makra:</p>
@@ -229,7 +229,7 @@ def guide_en(L):
 <li><b>On the tab:</b> opening slider, hinge, direction and a live schematic.</li>
 <li>While the gap is narrower than the threshold (default 1 square), a <b>helper wall</b> in the frame blocks movement only. The module creates and removes it; don't edit it. On maps with levels (V14) it sits on the same levels as its door.</li>
 <li>Clicking the icon of a door that is ajar opens it fully; clicking again closes it.</li></ul>''' + fig_hinge(L) + '''
-<p>If a door swings on the wrong end, switch <b>Hinge</b> to the other end. If it swings the wrong way, change <b>Swings</b>.</p>''')
+<p>If a door swings on the wrong end, switch <b>Hinge</b> to the other end. If it swings the wrong way, change <b>Swings</b>. Both settings apply to standing ajar and to opening fully with the door icon. For a double door, give the left leaf hinge A and the right leaf hinge B with the opposite direction, so both open to the same side.</p>''')
     s += section("durability","gm","Durability and damage", fig_durability(L) + '''
 <p>Destructible barriers get durability from their material (wood 30, glass 15…). A bar is shown under them on the map; module settings choose who sees it.</p>
 <p>Select the wall and use a macro:</p>

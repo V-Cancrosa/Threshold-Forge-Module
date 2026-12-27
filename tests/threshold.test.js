@@ -9,6 +9,7 @@ const { BarrierManager } = await import("../scripts/core/barrier-manager.js");
 const { makeBarrier } = await import("../scripts/core/defaults.js");
 const { validateBarrier } = await import("../scripts/core/validator.js");
 const { PropertyEngine } = await import("../scripts/properties/property-engine.js");
+const { GeometryEngine } = await import("../scripts/geometry/geometry-engine.js");
 
 const SENSE = { NONE: 0, LIMITED: 10, NORMAL: 20, PROXIMITY: 30 };
 
@@ -255,4 +256,31 @@ test("a door without a texture gets its original animation back", async () => {
   assert.deepEqual(wall._source.animation, original);
   await manager.remove(wall);
   assert.deepEqual(wall._source.animation, original);
+});
+
+test("Foundry's opening animation follows the sheet's hinge and swing", () => {
+  const anim = geometry => nativeFor("door", { geometry }).animation;
+  assert.deepEqual([anim({ hinge: "a", swing: 1 }).flip, anim({ hinge: "a", swing: 1 }).direction], [false, 1], "default: hinge A, clockwise");
+  assert.equal(anim({ hinge: "b", swing: 1 }).flip, true, "hinge B pivots on the wall's end");
+  assert.equal(anim({ hinge: "a", swing: -1 }).direction, -1, "anticlockwise");
+  // A double door made of two walls: mirrored leaves open to the same side.
+  const left = anim({ hinge: "a", swing: 1 });
+  const right = anim({ hinge: "b", swing: -1 });
+  assert.deepEqual([left.flip, left.direction, right.flip, right.direction], [false, 1, true, -1]);
+});
+
+test("ajar and fully open swing the same way", () => {
+  // Hinge B, anticlockwise: the ajar leaf turns anticlockwise around B…
+  const barrier = { geometry: { hinge: "b", swing: -1 } };
+  const ajar = GeometryEngine.leafCoords([0, 0, 100, 0], { hinge: "b", swing: -1, openFraction: 1 });
+  assert.deepEqual(ajar, [100, 100, 100, 0], "free end ends up below B");
+  // …and Foundry's animation is told to pivot on B (flip) and turn anticlockwise.
+  const animation = nativeFor("door", barrier).animation;
+  assert.deepEqual([animation.flip, animation.direction], [true, -1]);
+});
+
+test("sliding doors keep their own slide direction", () => {
+  const animation = nativeFor("glass-door", { geometry: { swing: -1 } }).animation;
+  assert.equal(animation.type, "slide");
+  assert.equal(animation.direction, 1, "swing does not apply to sliding");
 });

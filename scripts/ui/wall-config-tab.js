@@ -298,6 +298,7 @@ export class WallConfigTab {
           ${field(t("THRESHOLD.Config.Hinge"), `<select name="${P}.hinge">${["a", "b"].map(h => option(h, t(`THRESHOLD.Config.HingeEnd.${h}`), g.hinge ?? "a")).join("")}</select>`)}
           <div data-thr-swing-only>${field(t("THRESHOLD.Config.Swing"), `<select name="${P}.swing">${[1, -1].map(v => option(String(v), t(`THRESHOLD.Config.SwingDir.${v === 1 ? "cw" : "ccw"}`), String(g.swing ?? 1))).join("")}</select>`)}</div>
         </div>
+        <p class="hint">${esc(t("THRESHOLD.Config.HingeHint"))}</p>
         ${field(t("THRESHOLD.Config.PassableGap"), `<input type="number" min="0" step="0.25" name="${P}.passableGap" value="${esc(g.passableGap ?? 1)}">`)}
         <p class="hint" data-thr-gap-status></p>
       </div>`;
