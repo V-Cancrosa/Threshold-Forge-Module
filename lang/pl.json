@@ -218,6 +218,11 @@
     },
     "Guide": {
       "Title": "Threshold — przewodnik",
+      "Gate": {
+        "Leaf": "Skrzydło drzwi",
+        "Panel": "Co przepuszcza ta bariera",
+        "Hint": "Przeciągnij drzwi albo przytrzymaj Alt i kręć kółkiem, tak jak na mapie."
+      },
       "Tagline": "Environment Interaction Framework",
       "WhatsNew": "Co nowego w wersji",
       "Earlier": "Wcześniejsze aktualizacje, których nie widziałeś",

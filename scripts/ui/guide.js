@@ -1,4 +1,6 @@
-import { LOG_PREFIX, MODULE_ID, MODULE_VERSION } from "../core/constants.js";
+import { CHANNELS, CHANNEL_VALUES, LOG_PREFIX, MODULE_ID, MODULE_VERSION } from "../core/constants.js";
+import { PropertyEngine } from "../properties/property-engine.js";
+import { GATE_BARRIERS, mountGate, stateForAngle } from "./gate.js";
 
 const BASE = `modules/${MODULE_ID}/docs`;
 
@@ -47,6 +49,29 @@ export function entryLines(entry, lang, isGM) {
   return isGM ? [...(text.gm ?? [])] : [...(text.players ?? [])];
 }
 
+const CHANNEL_ICONS = Object.freeze({
+  movement: "fa-solid fa-person-walking",
+  vision: "fa-solid fa-eye",
+  light: "fa-solid fa-lightbulb",
+  sound: "fa-solid fa-volume-high",
+  cover: "fa-solid fa-shield-halved",
+  ballistic: "fa-solid fa-crosshairs"
+});
+
+/**
+ * What the barrier in the doorway lets through in a state, from the module's own rules:
+ * [{ channel, value, level: "blocked" | "partial" | "open" }].
+ */
+export function gateChannels(profile, state) {
+  // Without its geometry an ajar door is judged as a whole, gap included.
+  const values = PropertyEngine.effectiveChannels({ ...profile, geometry: null, enabled: true, state });
+  return CHANNELS.map(channel => {
+    const order = CHANNEL_VALUES[channel];
+    const rank = order.indexOf(values[channel]);
+    return { channel, value: values[channel], level: rank <= 0 ? "blocked" : rank === order.length - 1 ? "open" : "partial" };
+  });
+}
+
 const esc = value => String(value ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
 
 /**
@@ -70,14 +95,20 @@ export function renderGuideHTML({ changelog, guideHtml, lang, isGM, version, las
       </section>`
     : "";
   return `
-    <header class="thr-guide-header">
-      <div class="thr-guide-logo"><i class="fa-solid fa-dungeon"></i></div>
-      <div>
+    <header class="thr-gate">
+      <canvas class="thr-gate-scene" tabindex="0" role="slider" aria-label="${esc(t("THRESHOLD.Guide.Gate.Leaf"))}" aria-valuemin="0" aria-valuemax="105" aria-valuenow="0"></canvas>
+      <div class="thr-gate-title">
         <h1>Threshold</h1>
-        <p>${esc(t("THRESHOLD.Guide.Tagline"))} · v${esc(version)}</p>
+        <p>${esc(t("THRESHOLD.Guide.Tagline"))}</p>
+        <p class="thr-gate-version">v${esc(version)} · <a href="https://github.com/V-Cancrosa/Threshold-Forge-Module" target="_blank" rel="noopener"><i class="fa-brands fa-github"></i> GitHub</a></p>
       </div>
-      <a class="thr-guide-link" href="https://github.com/V-Cancrosa/Threshold-Forge-Module" target="_blank" rel="noopener"><i class="fa-brands fa-github"></i> GitHub</a>
+      <p class="thr-gate-hint">${esc(t("THRESHOLD.Guide.Gate.Hint"))}</p>
     </header>
+    <section class="thr-gate-panel" aria-label="${esc(t("THRESHOLD.Guide.Gate.Panel"))}">
+      <div class="thr-gate-barriers">${Object.keys(GATE_BARRIERS).map((id, i) => `<button type="button" data-thr-barrier="${id}" aria-pressed="${i === 0}">${esc(t(`THRESHOLD.Profile.${id}`))}</button>`).join("")}</div>
+      <p class="thr-gate-state">${esc(t("THRESHOLD.Config.Channels"))} · <b data-thr-gate-state></b></p>
+      <ul class="thr-gate-lamps">${CHANNELS.map(c => `<li data-thr-channel="${c}"><i class="${CHANNEL_ICONS[c]}"></i><span>${esc(t(`THRESHOLD.Channel.${c}`))}</span><b></b></li>`).join("")}</ul>
+    </section>
     ${latestHtml}
     <section class="thr-guide-manual">
       <h2 class="thr-guide-manual-title"><i class="fa-solid fa-book-open"></i> ${esc(t(isGM ? "THRESHOLD.Guide.Manual" : "THRESHOLD.Guide.PlayerManual"))}</h2>
@@ -122,7 +153,49 @@ export async function loadGuideContent(lang) {
   } catch {
     guideHtml = await fetchText(`${BASE}/guide.en.html`);
   }
-  return { changelog, guideHtml };
+  const barriers = JSON.parse(await fetchText(`modules/${MODULE_ID}/profiles/barriers.json`));
+  return { changelog, guideHtml, barriers };
+}
+
+/** Should idle animation be left out for this user? */
+function wantsLessMotion() {
+  if (globalThis.matchMedia?.("(prefers-reduced-motion: reduce)").matches) return true;
+  try { return Boolean(game.settings.get("core", "photosensitiveMode")); } catch { return false; }
+}
+
+/** Connect the doorway, the row of barriers and the channel lamps. Returns the gate. */
+function startGate(root, barriers, t) {
+  const canvas = root.querySelector(".thr-gate-scene");
+  const stateLabel = root.querySelector("[data-thr-gate-state]");
+  const buttons = [...root.querySelectorAll("[data-thr-barrier]")];
+  let barrier = buttons[0].dataset.thrBarrier;
+  let shown = "";
+  const refresh = angle => {
+    const state = stateForAngle(angle);
+    canvas.setAttribute("aria-valuenow", Math.round(angle));
+    root.style.setProperty("--thr-open", Math.min(angle / 90, 1).toFixed(3));
+    if (shown === `${barrier}:${state}`) return;
+    shown = `${barrier}:${state}`;
+    canvas.setAttribute("aria-valuetext", t(`THRESHOLD.State.${state}`));
+    stateLabel.textContent = `${t(`THRESHOLD.Profile.${barrier}`)}: ${t(`THRESHOLD.State.${state}`).toLowerCase()}`;
+    for (const { channel, value, level } of gateChannels(barriers[barrier], state)) {
+      const lamp = root.querySelector(`[data-thr-channel="${channel}"]`);
+      lamp.dataset.level = level;
+      lamp.querySelector("b").textContent = t(`THRESHOLD.Value.${value}`);
+    }
+  };
+  const reduced = wantsLessMotion();
+  const gate = mountGate(canvas, { reduced, onMove: refresh, onError: err => console.warn(`${LOG_PREFIX} The guide's doorway could not be drawn.`, err) });
+  for (const button of buttons) button.addEventListener("click", () => {
+    barrier = button.dataset.thrBarrier;
+    for (const b of buttons) b.setAttribute("aria-pressed", String(b === button));
+    gate.setBarrier(barrier);
+    refresh(gate.angle);
+  });
+  refresh(0);
+  // The door opens a crack by itself: an invitation to push it further.
+  setTimeout(() => { if (gate.angle === 0) gate.setAngle(66); }, reduced ? 0 : 650);
+  return gate;
 }
 
 let GuideApp = null;
@@ -153,7 +226,11 @@ export function getGuideApp() {
       };
     }
 
+    #gate = null;
+    #barriers = null;
+
     async _renderHTML(context) {
+      this.#barriers = context.barriers;
       const t = key => game.i18n.localize(key);
       return renderGuideHTML({ ...context, t }) + `
         <footer class="thr-guide-footer">
@@ -165,12 +242,24 @@ export function getGuideApp() {
     _replaceHTML(result, content) {
       // The scrolling happens in an inner element: Foundry's .window-content keeps its
       // own overflow rules, and a scroll container there fights with them.
+      this.#gate?.destroy();
       content.innerHTML = `<div class="thr-guide">${result}</div>`;
       finishGuideDOM(content.firstElementChild, { isGM: game.user.isGM });
-      content.querySelector("[data-thr-close]")?.addEventListener("click", () => this.close());
+      this.#gate = startGate(content.firstElementChild, this.#barriers, key => game.i18n.localize(key));
+      content.querySelector("[data-thr-close]")?.addEventListener("click", async () => {
+        content.firstElementChild.scrollTo?.({ top: 0, behavior: "instant" });
+        await this.#gate.shut();
+        this.close();
+      }, { once: true });
       content.querySelector("[data-thr-show-welcome]")?.addEventListener("change", event => {
         game.settings.set(MODULE_ID, "showWelcome", event.target.checked);
       });
+    }
+
+    _onClose(options) {
+      super._onClose?.(options);
+      this.#gate?.destroy();
+      this.#gate = null;
     }
   };
   return GuideApp;
