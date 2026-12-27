@@ -1,5 +1,25 @@
 [
   {
+    "version": "0.12.2",
+    "date": "2026-12-27",
+    "pl": {
+      "gm": [
+        "Nowe okno przewodnika: kamienny portal z ruchomymi drzwiami. Otwierasz je myszą, zmieniasz przegrodę, a lampki pokazują, co przepuszcza. Bez zmian mechaniki."
+      ],
+      "players": [
+        "Nowe okno przewodnika: kamienny portal z ruchomymi drzwiami. Otwierasz je myszą, zmieniasz przegrodę, a lampki pokazują, co przepuszcza. Bez zmian mechaniki."
+      ]
+    },
+    "en": {
+      "gm": [
+        "New guide window: a stone doorway with a working door. Open it with the mouse, change the barrier, and the lamps show what it lets through. No changes to game mechanics."
+      ],
+      "players": [
+        "New guide window: a stone doorway with a working door. Open it with the mouse, change the barrier, and the lamps show what it lets through. No changes to game mechanics."
+      ]
+    }
+  },
+  {
     "version": "0.12.1",
     "date": "2026-12-22",
     "pl": {
