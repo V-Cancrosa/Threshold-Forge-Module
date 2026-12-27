@@ -1,10 +1,10 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { readFileSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import { installFoundryMock, readJSON } from "./foundry-mock.js";
 
 installFoundryMock();
-const { compareVersions, entriesToShow, entryLines, renderGuideHTML, shouldShowWelcome } = await import("../scripts/ui/guide.js");
+const { compareVersions, entriesToShow, entryLines, hasNews, renderGuideHTML, shouldShowWelcome } = await import("../scripts/ui/guide.js");
 const { MODULE_VERSION } = await import("../scripts/core/constants.js");
 
 const changelog = readJSON("../docs/changelog.json");
@@ -58,7 +58,8 @@ test("rendered window: news, guide and escaped version", () => {
   assert.match(html, /<section>guide<\/section>/);
   assert.doesNotMatch(html, /thr-guide-earlier/, "nothing skipped between 0.8.0 and 0.9.0");
   const players = renderGuideHTML({ changelog, guideHtml: "", lang: "pl", isGM: false, version: "0.7.1", lastSeen: null, t: k => k });
-  assert.match(players, /THRESHOLD.Guide.NothingForPlayers/);
+  assert.match(players, /THRESHOLD.Guide.Lore/);
+  assert.doesNotMatch(players, /thr-gate-panel|thr-guide-news|github/, "a player's window stays short");
 });
 
 test("the doorway shows real door profiles and judges them by the module's rules", async () => {
@@ -73,4 +74,25 @@ test("the doorway shows real door profiles and judges them by the module's rules
   assert.equal(level("frosted-glass-door", "closed", "light"), "open");
   assert.equal(level("frosted-glass-door", "closed", "vision"), "blocked");
   for (const id of Object.keys(GATE_BARRIERS)) assert.ok(gateChannels(barriers[id], "open").every(c => c.level === "open"), id);
+});
+
+test("an update opens a player's window only when it has something for players", () => {
+  const log = [
+    { version: "0.3.0", en: { gm: ["c"], players: ["p3"] } },
+    { version: "0.2.0", en: { gm: ["b"], players: [] } }
+  ];
+  assert.equal(hasNews(log, "0.3.0", "0.2.0", false), true);
+  assert.equal(hasNews(log, "0.2.0", "0.1.0", false), false);
+  assert.equal(hasNews(log, "0.2.0", "0.1.0", true), true, "the GM hears of everything");
+  assert.equal(hasNews(log, "0.2.0", null, false), true, "the first time, everyone gets a look");
+});
+
+test("the doorway's pictures are in the package, one sheet per barrier", async () => {
+  const { FRAMES, GATE_BARRIERS, MAX_ANGLE, frameForAngle } = await import("../scripts/ui/gate.js");
+  for (const name of ["wall", ...Object.keys(GATE_BARRIERS)]) {
+    assert.ok(existsSync(new URL(`../assets/guide/${name}.webp`, import.meta.url)), name);
+  }
+  assert.equal(frameForAngle(0), 0);
+  assert.equal(frameForAngle(4), 1, "ajar never looks shut");
+  assert.equal(frameForAngle(MAX_ANGLE), FRAMES.count - 1);
 });

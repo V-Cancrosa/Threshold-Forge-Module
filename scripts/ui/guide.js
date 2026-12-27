@@ -72,10 +72,18 @@ export function gateChannels(profile, state) {
   });
 }
 
+/** Is there anything new for this user? Everything for the GM; players only when an entry has lines for them. */
+export function hasNews(changelog, current, lastSeen, isGM) {
+  if (isGM || !lastSeen) return true;
+  const { latest, earlier } = entriesToShow(changelog, current, lastSeen);
+  return [latest, ...earlier].some(entry => entryLines(entry, "en", false).length > 0);
+}
+
 const esc = value => String(value ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
 
 /**
- * The window's HTML. Changelog lines and the guide are the module's own files and may
+ * The window's HTML. The GM gets everything; a player gets the picture, a scrap of lore
+ * and the few things that concern them. Changelog lines and the guide are the module's own files and may
  * contain markup; everything else is escaped.
  */
 export function renderGuideHTML({ changelog, guideHtml, lang, isGM, version, lastSeen, t }) {
@@ -84,7 +92,9 @@ export function renderGuideHTML({ changelog, guideHtml, lang, isGM, version, las
     const lines = entryLines(entry, lang, isGM);
     return lines.length ? `<ul>${lines.map(l => `<li>${l}</li>`).join("")}</ul>` : `<p class="thr-guide-quiet">${esc(t("THRESHOLD.Guide.NothingForPlayers"))}</p>`;
   };
-  const latestHtml = latest
+  const news = isGM ? latest : null;
+  const forPlayers = isGM || !lastSeen ? [] : [latest, ...earlier].flatMap(entry => entryLines(entry, lang, false));
+  const latestHtml = news
     ? `<section class="thr-guide-news">
         <h2><i class="fa-solid fa-star"></i> ${esc(t("THRESHOLD.Guide.WhatsNew"))} ${esc(latest.version)}</h2>
         <p class="thr-guide-date">${esc(latest.date ?? "")}</p>
@@ -100,18 +110,19 @@ export function renderGuideHTML({ changelog, guideHtml, lang, isGM, version, las
       <div class="thr-gate-title">
         <h1>Threshold</h1>
         <p>${esc(t("THRESHOLD.Guide.Tagline"))}</p>
-        <p class="thr-gate-version">v${esc(version)} · <a href="https://github.com/V-Cancrosa/Threshold-Forge-Module" target="_blank" rel="noopener"><i class="fa-brands fa-github"></i> GitHub</a></p>
+        <p class="thr-gate-version">v${esc(version)} ${isGM ? `· <a href="https://github.com/V-Cancrosa/Threshold-Forge-Module" target="_blank" rel="noopener"><i class="fa-brands fa-github"></i> GitHub</a>` : ""}</p>
       </div>
       <p class="thr-gate-hint">${esc(t("THRESHOLD.Guide.Gate.Hint"))}</p>
     </header>
-    <section class="thr-gate-panel" aria-label="${esc(t("THRESHOLD.Guide.Gate.Panel"))}">
+    ${isGM ? `<section class="thr-gate-panel" aria-label="${esc(t("THRESHOLD.Guide.Gate.Panel"))}">
       <div class="thr-gate-barriers">${Object.keys(GATE_BARRIERS).map((id, i) => `<button type="button" data-thr-barrier="${id}" aria-pressed="${i === 0}">${esc(t(`THRESHOLD.Profile.${id}`))}</button>`).join("")}</div>
       <p class="thr-gate-state">${esc(t("THRESHOLD.Config.Channels"))} · <b data-thr-gate-state></b></p>
       <ul class="thr-gate-lamps">${CHANNELS.map(c => `<li data-thr-channel="${c}"><i class="${CHANNEL_ICONS[c]}"></i><span>${esc(t(`THRESHOLD.Channel.${c}`))}</span><b></b></li>`).join("")}</ul>
-    </section>
+    </section>` : `<section class="thr-guide-lore"><p>${esc(t("THRESHOLD.Guide.Lore"))}</p></section>`}
     ${latestHtml}
+    ${forPlayers.length ? `<section class="thr-guide-fresh"><h2>${esc(t("THRESHOLD.Guide.NewForYou"))}</h2><ul>${forPlayers.map(l => `<li>${l}</li>`).join("")}</ul></section>` : ""}
     <section class="thr-guide-manual">
-      <h2 class="thr-guide-manual-title"><i class="fa-solid fa-book-open"></i> ${esc(t(isGM ? "THRESHOLD.Guide.Manual" : "THRESHOLD.Guide.PlayerManual"))}</h2>
+      ${isGM ? `<h2 class="thr-guide-manual-title"><i class="fa-solid fa-book-open"></i> ${esc(t("THRESHOLD.Guide.Manual"))}</h2>` : ""}
       <nav class="thr-guide-toc"></nav>
       <div class="thr-guide-body">${guideHtml}</div>
     </section>`;
@@ -168,7 +179,7 @@ function startGate(root, barriers, t) {
   const canvas = root.querySelector(".thr-gate-scene");
   const stateLabel = root.querySelector("[data-thr-gate-state]");
   const buttons = [...root.querySelectorAll("[data-thr-barrier]")];
-  let barrier = buttons[0].dataset.thrBarrier;
+  let barrier = Object.keys(GATE_BARRIERS)[0];
   let shown = "";
   const refresh = angle => {
     const state = stateForAngle(angle);
@@ -177,6 +188,7 @@ function startGate(root, barriers, t) {
     if (shown === `${barrier}:${state}`) return;
     shown = `${barrier}:${state}`;
     canvas.setAttribute("aria-valuetext", t(`THRESHOLD.State.${state}`));
+    if (!stateLabel) return; // a player's window has only the door
     stateLabel.textContent = `${t(`THRESHOLD.Profile.${barrier}`)}: ${t(`THRESHOLD.State.${state}`).toLowerCase()}`;
     for (const { channel, value, level } of gateChannels(barriers[barrier], state)) {
       const lamp = root.querySelector(`[data-thr-channel="${channel}"]`);
@@ -212,6 +224,13 @@ export function getGuideApp() {
       window: { title: "THRESHOLD.Guide.Title", icon: "fa-solid fa-dungeon", resizable: true },
       position: { width: 720, height: Math.min(820, Math.round(window.innerHeight * 0.85)) }
     };
+
+    /** A player's window holds little, so it is only as tall as its content. */
+    _initializeApplicationOptions(options) {
+      const merged = super._initializeApplicationOptions(options);
+      if (!game.user?.isGM) merged.position = { ...merged.position, width: 600, height: "auto" };
+      return merged;
+    }
 
     async _prepareContext() {
       const lang = game.i18n.lang === "pl" ? "pl" : "en";
@@ -277,7 +296,13 @@ export async function maybeShowWelcome() {
     const lastSeen = game.settings.get(MODULE_ID, "lastSeenVersion") || null;
     const enabled = game.settings.get(MODULE_ID, "showWelcome");
     if (lastSeen !== MODULE_VERSION) await game.settings.set(MODULE_ID, "lastSeenVersion", MODULE_VERSION);
-    if (shouldShowWelcome(MODULE_VERSION, lastSeen, enabled)) await openGuide({ lastSeen });
+    if (!shouldShowWelcome(MODULE_VERSION, lastSeen, enabled)) return;
+    if (!game.user.isGM && lastSeen) {
+      // Players are not bothered with updates that change nothing for them.
+      const changelog = JSON.parse(await fetchText(`${BASE}/changelog.json`));
+      if (!hasNews(changelog, MODULE_VERSION, lastSeen, false)) return;
+    }
+    await openGuide({ lastSeen });
   } catch (err) {
     console.error(`${LOG_PREFIX} Could not open the welcome window.`, err);
   }
